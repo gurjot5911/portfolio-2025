@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gurjot Singh | Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e4e4e7;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+        }
+
+        header h1 {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateY(-1px);
+        }
+
+        nav a.active {
+            background: rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+        }
+
+        .projects-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #f8fafc;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .projects-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 2px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: linear-gradient(145deg, #1e293b, #334155);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(145deg, #334155, #475569);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .project-card .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .project-card a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .project-card a:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .project-details {
+            background: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid #3b82f6;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .project-details h4 {
+            color: #f8fafc;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .project-details ul {
+            color: #cbd5e1;
+            margin-left: 1.5rem;
+        }
+
+        .project-details ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #020617;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #60a5fa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .projects-section {
+                padding: 140px 0 60px;
+            }
+
+            .projects-section h2 {
+                font-size: 2rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .project-card {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Gurjot Singh</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="cv.html">CV</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="about.html">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="projects-section">
+        <div class="container">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-meta">
+                        <span class="project-tag">Python</span>
+                        <span class="project-tag">Data Visualization</span>
+                        <span class="project-tag">Open Source</span>
+                    </div>
+                    <h3>Data Visualization Tool</h3>
+                    <p>Contributed to an open-source data visualization project under Google's mentorship program, developing two new Python features that enhanced the tool's functionality and user experience.</p>
+                    
+                    <div class="project-details">
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            <li>Implemented 2 new Python features for enhanced data visualization</li>
+                            <li>Collaborated with Google mentors and international developers</li>
+                            <li>Improved tool performance and user interface</li>
+                            <li>Contributed to open-source community development</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="projects/project-1/README.md" target="_blank">View Details</a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-meta">
+                        <span class="project-tag">Leadership</span>
+                        <span class="project-tag">Technical Support</span>
+                        <span class="project-tag">Cybersecurity</span>
+                    </div>
+                    <h3>Technical Volunteer Event</h3>
+                    <p>Led a team of 15 volunteers in a comprehensive technical support event, providing hardware/software troubleshooting assistance and cybersecurity awareness training to community members.</p>
+                    
+                    <div class="project-details">
+                        <h4>Key Responsibilities:</h4>
+                        <ul>
+                            <li>Led and coordinated a team of 15 technical volunteers</li>
+                            <li>Provided hardware and software troubleshooting support</li>
+                            <li>Conducted cybersecurity awareness sessions</li>
+                            <li>Managed network setup and configuration tasks</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="projects/project-2/README.md" target="_blank">View Details</a>
+                </div>
+
+                <!-- Project 3 - Data Collection -->
+                <div class="project-card">
+                    <div class="project-meta">
+                        <span class="project-tag">Data Management</span>
+                        <span class="project-tag">Government Service</span>
+                        <span class="project-tag">Process Optimization</span>
+                    </div>
+                    <h3>Indian Post Data Collection</h3>
+                    <p>Volunteered with the Indian Post Data Collection Department, contributing to government data collection initiatives and ensuring accuracy in data processing and documentation.</p>
+                    
+                    <div class="project-details">
+                        <h4>Key Contributions:</h4>
+                        <ul>
+                            <li>Assisted in large-scale government data collection projects</li>
+                            <li>Ensured data accuracy and quality control</li>
+                            <li>Streamlined data processing workflows</li>
+                            <li>Contributed to public service initiatives</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#" target="_blank">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Contact: <a href="mailto:Gurjot.Singh@gismastudent.com">Gurjot.Singh@gismastudent.com</a> | Phone: +49 15750623074</p>
+            <p>&copy; 2025 Gurjot Singh</p>
+        </div>
+    </footer>
+</body>
+</html>
